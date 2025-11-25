@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Controle de Atendimento - Veritas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Controle de Atendimento (SCA)</h1>
+        <div id="relogio">00:00:00</div>
+    </header>
+
+    <main class="container">
+        <section class="card totem">
+            <h2>Totem de Autoatendimento</h2>
+            <p>Selecione seu tipo de atendimento:</p>
+            <div class="botoes-totem">
+                <button onclick="gerarSenha('SP')" class="btn-prioritaria">Prioritário (SP)</button>
+                <button onclick="gerarSenha('SE')" class="btn-exame">Retirada de Exames (SE)</button>
+                <button onclick="gerarSenha('SG')" class="btn-geral">Geral (SG)</button>
+            </div>
+            <div id="mensagem-totem" class="mensagem"></div>
+        </section>
+
+        <section class="card painel">
+            <h2>Painel de Chamadas</h2>
+            <div class="senha-atual">
+                <span class="label">SENHA ATUAL</span>
+                <span id="display-senha">---</span>
+                <span class="label">GUICHÊ</span>
+                <span id="display-guiche">---</span>
+            </div>
+            <div class="historico">
+                <h3>Últimas Chamadas</h3>
+                <ul id="lista-historico">
+                    <li>---</li>
+                    <li>---</li>
+                    <li>---</li>
+                    <li>---</li>
+                    <li>---</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="card guiche">
+            <h2>Controle do Atendente</h2>
+            <div class="status-filas">
+                <p>Fila SP: <span id="qtd-sp">0</span></p>
+                <p>Fila SE: <span id="qtd-se">0</span></p>
+                <p>Fila SG: <span id="qtd-sg">0</span></p>
+            </div>
+            <div class="controles">
+                <label for="numero-guiche">Guichê Atual:</label>
+                <select id="numero-guiche">
+                    <option value="01">01</option>
+                    <option value="02">02</option>
+                    <option value="03">03</option>
+                </select>
+                <button onclick="chamarProximo()" class="btn-chamar">CHAMAR PRÓXIMO</button>
+            </div>
+            <p id="log-atendimento" class="log"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto Web Ticket - Uninassau 2025</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
